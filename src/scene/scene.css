@@ -16,6 +16,7 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
+  background: linear-gradient(to bottom, #1c100a 0%, #3a2216 38%, #452614 62%);
 }
 
 /* Pared: marrón profundo con la luz cálida de una lámpara */

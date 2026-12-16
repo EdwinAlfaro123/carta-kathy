@@ -74,9 +74,19 @@ export function createPiano(): Piano {
       try {
         const Ctor = globalThis.AudioContext ?? (globalThis as any).webkitAudioContext
         if (!Ctor) { disabled = true; return }
+        try { const s = (navigator as any).audioSession; if (s) s.type = 'playback' } catch {}
         ctx = new Ctor() as AudioContext
         started = true
         ctx.resume?.()?.catch?.(() => {})
+        if (typeof document !== 'undefined') {
+          const c = ctx
+          document.addEventListener('visibilitychange', () => {
+            try {
+              const p = document.hidden ? c.suspend() : c.resume()
+              p?.catch?.(() => {})
+            } catch { /* ignore */ }
+          })
+        }
         master = ctx.createGain()
         const now = ctx.currentTime
         master.gain.setValueAtTime(0, now)
@@ -107,7 +117,7 @@ export function createPiano(): Piano {
               const n = prog[idx]
               const at = t0 + cycle * CYCLE + n.time
               if (at > horizon) break
-              playNote(n, Math.max(at, ctx.currentTime))
+              if (at >= ctx.currentTime - 0.05) playNote(n, at)
               if (++idx >= prog.length) { idx = 0; cycle++ }
             }
           } catch { /* ignore */ }
