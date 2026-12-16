@@ -69,6 +69,7 @@ export function WaxSeal({ disabled, onBreak, idle = false }: Props) {
       }}
     >
       <span className="seal__halo" aria-hidden="true" />
+      <span className="seal__shadow" aria-hidden="true" />
       <span className="seal__body" aria-hidden="true">
         <span className="seal__half seal__half--l">
           <SealArt />

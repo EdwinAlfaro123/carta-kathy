@@ -26,7 +26,6 @@ const shadowScaleAt = transform([0, LAND_AT], [0.3, 1])
 const shadowOpacityAt = transform([0.15, LAND_AT], [0, 1])
 const scrollHintAt = transform([0, 0.55, 0.9], [1, 0.75, 0])
 
-const wait = (s: number) => new Promise((r) => setTimeout(r, s * 1000))
 
 type Props = {
   stage: Stage
@@ -79,20 +78,34 @@ export function EnvelopeScene({ stage, reduced, onLand, onBreak, onOpened }: Pro
     const envelope = root.querySelector<HTMLElement>('.envelope')!
     const letter = root.querySelector<HTMLElement>('.letter')!
 
+    let cancelled = false
+    const timers = new Set<ReturnType<typeof setTimeout>>()
+    const wait = (s: number) =>
+      new Promise<void>((r) => {
+        const t = setTimeout(() => {
+          timers.delete(t)
+          r()
+        }, s * 1000)
+        timers.add(t)
+      })
+
     const run = async () => {
       // 1. El sello se parte y las mitades caen girando (0.5 s).
       const fall = { duration: d(0.5), ease: EASE_FALL, times: [0, 0.16, 1] }
       animate('.seal__half--l', { x: [0, -3, -18], y: [0, 2, 92], rotate: [0, -5, -28], opacity: [1, 1, 0] }, fall)
       animate('.seal__half--r', { x: [0, 3, 20], y: [0, 3, 100], rotate: [0, 6, 34], opacity: [1, 1, 0] }, fall)
       await wait(d(0.38))
+      if (cancelled) return
 
       // 2. La solapa se abre con un muelle sin rebote (~0.6 s).
       animate(flapRot, 180, reduced ? { duration: 0 } : { type: 'spring', stiffness: 150, damping: 20 })
       await wait(d(0.55))
+      if (cancelled) return
 
       // 3. La carta sube fuera del sobre (0.7 s).
       const rise = -envelope.offsetHeight * 0.97
       await animate(letter, { y: rise }, { duration: d(0.7), ease: EASE_OUT }).finished
+      if (cancelled) return
 
       // 4. Pasa delante, se despliega y crece hasta ocupar la pantalla (0.8 s).
       letter.style.zIndex = '8'
@@ -105,9 +118,14 @@ export function EnvelopeScene({ stage, reduced, onLand, onBreak, onOpened }: Pro
         animate(foldBottom, 0, { duration: d(0.55), delay: d(0.22), ease: EASE_OUT }).finished,
         animate(letter, { y: rise + dy, scale }, { duration: d(0.8), ease: EASE_OUT }).finished,
       ])
+      if (cancelled) return
       onOpened()
     }
     void run()
+    return () => {
+      cancelled = true
+      timers.forEach(clearTimeout)
+    }
   }, [stage]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

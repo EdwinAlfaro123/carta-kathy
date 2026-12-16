@@ -1,5 +1,8 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import "@fontsource/caveat/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./styles.css";
 
 // Al recargar se empieza arriba: la caída del sobre depende del scroll.

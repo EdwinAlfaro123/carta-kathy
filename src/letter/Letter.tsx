@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, memo, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, transform, useMotionValue, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import { LETTER_PARAGRAPHS } from './letterText'
 import { splitWords, visibleWordCount } from './reveal'
@@ -6,6 +6,14 @@ import './letter.css'
 
 // El texto se revela en el 90 % del recorrido; el resto deja reposar la última línea.
 const revealAt = transform([0, 0.9], [0, 1])
+
+const Word = memo(function Word({ text, on }: { text: string; on: boolean }) {
+  return (
+    <span data-word className={on ? 'carta__word is-on' : 'carta__word'}>
+      {text}
+    </span>
+  )
+})
 
 export function Letter({ reduced = false }: { reduced?: boolean }) {
   const paragraphs = useMemo(() => LETTER_PARAGRAPHS.map(splitWords), [])
@@ -58,13 +66,11 @@ export function Letter({ reduced = false }: { reduced?: boolean }) {
                 <p key={pi}>
                   {words.map((word, wi) => {
                     const i = index++
-                    const on = reduced || i < visible
+                    const on = reduced || i < Math.max(2, visible)
                     return (
                       <Fragment key={wi}>
                         {wi > 0 && ' '}
-                        <span data-word className={on ? 'carta__word is-on' : 'carta__word'}>
-                          {word}
-                        </span>
+                        <Word text={word} on={on} />
                       </Fragment>
                     )
                   })}

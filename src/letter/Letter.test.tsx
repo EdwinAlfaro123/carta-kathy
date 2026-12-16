@@ -19,6 +19,14 @@ describe('Letter', () => {
     const total = LETTER_PARAGRAPHS.reduce((n, p) => n + splitWords(p).length, 0)
     expect(container.querySelectorAll('[data-word]')).toHaveLength(total)
   })
+
+  it('muestra siempre las dos primeras palabras y oculta la tercera', () => {
+    const { container } = render(<Letter />)
+    const words = container.querySelectorAll('[data-word]')
+    expect(words[0]).toHaveClass('is-on')
+    expect(words[1]).toHaveClass('is-on')
+    expect(words[2]).not.toHaveClass('is-on')
+  })
 })
 
 describe('PhotoPage', () => {

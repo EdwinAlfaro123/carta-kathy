@@ -191,7 +191,18 @@
 .seal__body {
   position: absolute;
   inset: 0;
-  filter: drop-shadow(0 1.5px 1.5px rgba(40, 6, 10, 0.5)) drop-shadow(0 4px 6px rgba(40, 6, 10, 0.25));
+}
+.seal__shadow {
+  position: absolute;
+  inset: -6% -8% -16% -8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 6, 10, 0.5), rgba(40, 6, 10, 0.22) 65%, rgba(40, 6, 10, 0));
+  transform: translateY(6%);
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.seal:disabled .seal__shadow {
+  opacity: 0;
 }
 .seal__half {
   position: absolute;

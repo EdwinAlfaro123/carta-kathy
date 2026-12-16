@@ -16,11 +16,13 @@ export default function App() {
   const reduced = useReducedMotion() ?? false
 
   const [muted, setMuted] = useState(false)
+  const mutedRef = useRef(false)
   const toggleMuted = useCallback(() => {
-    const next = !muted
+    const next = !mutedRef.current
+    mutedRef.current = next
     setMuted(next)
     piano.current?.setMuted(next)
-  }, [muted])
+  }, [])
 
   const handleBreak = useCallback(() => {
     open()
