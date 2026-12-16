@@ -1,0 +1,146 @@
+/* ---------- Hoja 1: la carta ---------- */
+.carta {
+  --ink: #3b2418;
+  --paper: #f3e9d7;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.25 0 0 0 0 0.13 0 0 0 0.28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: relative;
+  height: 400vh;
+  height: 400svh;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(226, 156, 84, 0.1), rgba(226, 156, 84, 0) 70%),
+    linear-gradient(to bottom, #26150b 0%, #1c100a 30%, #1a0f09 100%);
+}
+.carta--still {
+  height: auto;
+}
+
+.carta__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  /* arriba deja sitio al botón de silencio */
+  padding: calc(env(safe-area-inset-top) + 64px) 16px calc(env(safe-area-inset-bottom) + 24px);
+}
+.carta--still .carta__stage {
+  position: static;
+  height: auto;
+  padding-bottom: 40px;
+}
+
+.carta__sheet {
+  height: 100%;
+  border-radius: 3px;
+  background-color: var(--paper);
+  background-image:
+    var(--paper-grain),
+    radial-gradient(ellipse 120% 100% at 50% 40%, rgba(255, 250, 240, 0.5), rgba(255, 250, 240, 0) 60%),
+    radial-gradient(ellipse 140% 120% at 50% 50%, rgba(120, 78, 40, 0) 55%, rgba(120, 78, 40, 0.16) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 4px rgba(10, 4, 1, 0.3),
+    0 22px 48px -14px rgba(10, 4, 1, 0.7);
+  transform: rotate(-0.6deg);
+}
+.carta--still .carta__sheet {
+  height: auto;
+}
+
+.carta__view {
+  height: 100%;
+  overflow: hidden;
+  /* el texto se funde en los bordes de la hoja al subir */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 26px, #000 calc(100% - 40px), transparent 100%);
+}
+.carta--still .carta__view {
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.carta__text {
+  padding: 34px 24px 48px;
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 500;
+  font-size: clamp(20px, 5.6vw, 22px);
+  line-height: 1.42;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.carta__text p {
+  margin: 0 0 0.8em;
+}
+.carta__text p:last-child {
+  margin-bottom: 0;
+}
+
+.carta__word {
+  display: inline-block;
+  opacity: 0.08;
+  transform: translateY(4px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carta__word.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hoja 2: la foto ---------- */
+.photo {
+  display: flex;
+  justify-content: center;
+  padding: 14vh 28px calc(24vh + env(safe-area-inset-bottom));
+  padding: 14svh 28px calc(24svh + env(safe-area-inset-bottom));
+}
+
+.photo__polaroid {
+  position: relative;
+  width: min(100%, 340px);
+  margin: 0;
+  padding: 12px 12px 0;
+  background: #fbf6ec;
+  border-radius: 2px;
+  box-shadow:
+    0 2px 4px rgba(10, 4, 1, 0.35),
+    0 24px 44px -16px rgba(10, 4, 1, 0.75);
+  rotate: -2deg;
+}
+
+.photo__tape {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  transform: translateX(-50%) rotate(3deg);
+  background: linear-gradient(to bottom, rgba(250, 242, 222, 0.62), rgba(236, 224, 198, 0.5));
+  box-shadow: 0 1px 2px rgba(10, 4, 1, 0.18);
+  /* bordes rasgados */
+  clip-path: polygon(0 6%, 4% 0, 9% 8%, 14% 1%, 86% 0, 91% 7%, 96% 0, 100% 9%, 100% 93%, 95% 100%, 90% 92%, 85% 100%, 15% 100%, 10% 93%, 5% 100%, 0 92%);
+}
+
+.photo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #d9cdb8;
+}
+
+.photo__caption {
+  padding: 12px 8px 18px;
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.2;
+  text-align: center;
+  color: #3b2418;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carta__word {
+    transition: none;
+  }
+}

@@ -1,16 +1,26 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { createPiano } from './audio/piano'
+import { MuteButton } from './audio/MuteButton'
+import { Letter } from './letter/Letter'
+import { PhotoPage } from './letter/PhotoPage'
 import { EnvelopeScene } from './scene/Envelope'
 import { useStage } from './scene/useStage'
 
 export default function App() {
-  // Un solo piano para toda la app (Task 5 le añade el botón de silencio).
+  // Un solo piano para toda la app.
   const piano = useRef<ReturnType<typeof createPiano> | null>(null)
   if (!piano.current) piano.current = createPiano()
 
   const { stage, land, open, finishOpening } = useStage()
   const reduced = useReducedMotion() ?? false
+
+  const [muted, setMuted] = useState(false)
+  const toggleMuted = useCallback(() => {
+    const next = !muted
+    setMuted(next)
+    piano.current?.setMuted(next)
+  }, [muted])
 
   const handleBreak = useCallback(() => {
     open()
@@ -31,7 +41,13 @@ export default function App() {
         onBreak={handleBreak}
         onOpened={finishOpening}
       />
-      {stage === 'reading' && <section id="carta" style={{ minHeight: '100svh' }} />}
+      {stage === 'reading' && (
+        <>
+          <Letter reduced={reduced} />
+          <PhotoPage reduced={reduced} />
+        </>
+      )}
+      {(stage === 'opening' || stage === 'reading') && <MuteButton muted={muted} onToggle={toggleMuted} />}
     </main>
   )
 }
